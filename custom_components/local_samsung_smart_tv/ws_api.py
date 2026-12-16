@@ -324,6 +324,21 @@ class SamsungWSClient:
                     break
         return found
 
+    async def app_visible(self, app_id: str) -> bool:
+        """Return True if the app is the one on screen."""
+        try:
+            status, reply = await _http(
+                self.host,
+                self.rest_port,
+                "GET",
+                f"/api/v2/applications/{quote(app_id)}",
+                {},
+                timeout=PROBE_TIMEOUT,
+            )
+            return status == 200 and json.loads(reply).get("visible") is True
+        except (SamsungIPConnectionError, ValueError, AttributeError):
+            return False
+
     async def reachable(self) -> bool:
         """Return True if the TV's network is awake, even with the screen off."""
         try:

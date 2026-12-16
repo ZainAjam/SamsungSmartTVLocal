@@ -15,6 +15,7 @@ from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import ServiceValidationError
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
+from .const import NO_APP
 from .coordinator import SamsungIPConfigEntry, SamsungIPCoordinator
 from .entity import SamsungIPEntity
 
@@ -31,6 +32,7 @@ async def async_setup_entry(
 class SamsungIPMediaPlayer(SamsungIPEntity, MediaPlayerEntity):
     """Power, volume, input, playback keys and apps."""
 
+    _attr_name = None  # named after the device
     _attr_device_class = MediaPlayerDeviceClass.TV
     _attr_supported_features = (
         Feature.TURN_ON
@@ -80,6 +82,12 @@ class SamsungIPMediaPlayer(SamsungIPEntity, MediaPlayerEntity):
     def source(self) -> str | None:
         """Return the current input, if the TV can report it."""
         return self.coordinator.data.source
+
+    @property
+    def app_name(self) -> str | None:
+        """Return the app on screen, if it is a known one."""
+        app = self.coordinator.data.app
+        return None if app == NO_APP else app
 
     async def async_turn_on(self) -> None:
         """Wake the TV."""

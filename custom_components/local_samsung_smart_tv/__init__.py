@@ -25,7 +25,15 @@ from .coordinator import SamsungIPConfigEntry, SamsungIPCoordinator
 from .models import find_profile
 from .ws_api import SamsungWSClient
 
-PLATFORMS = [Platform.MEDIA_PLAYER, Platform.REMOTE]
+PLATFORMS = [
+    Platform.BINARY_SENSOR,
+    Platform.EVENT,
+    Platform.MEDIA_PLAYER,
+    Platform.NUMBER,
+    Platform.REMOTE,
+    Platform.SELECT,
+    Platform.SENSOR,
+]
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: SamsungIPConfigEntry) -> bool:
@@ -51,7 +59,8 @@ async def async_setup_entry(hass: HomeAssistant, entry: SamsungIPConfigEntry) ->
                 port=data.get(CONF_PORT, DEFAULT_PORT),
                 token=data[CONF_TOKEN],
                 fingerprint=data[CONF_FINGERPRINT],
-            )
+            ),
+            app_launch=profile.app_launch if profile else True,
         )
     coordinator = SamsungIPCoordinator(hass, entry, tv)
     await coordinator.async_config_entry_first_refresh()

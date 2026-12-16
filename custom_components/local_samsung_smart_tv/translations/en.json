@@ -4,7 +4,9 @@
       "user": {
         "title": "Samsung TV",
         "description": "Turn on IP Remote on the TV first (Settings > Connection > Network > Expert Settings > IP Remote).",
-        "data": { "host": "IP address" }
+        "data": {
+          "host": "IP address"
+        }
       },
       "pair_websocket": {
         "title": "Pair with the TV",
@@ -23,6 +25,88 @@
     "abort": {
       "already_configured": "This TV is already configured.",
       "reauth_successful": "Paired again."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "screen": {
+        "name": "Screen"
+      },
+      "muted": {
+        "name": "Muted"
+      }
+    },
+    "sensor": {
+      "volume": {
+        "name": "Volume"
+      },
+      "source": {
+        "name": "Input"
+      },
+      "app": {
+        "name": "Active app",
+        "state": {
+          "none": "None",
+          "netflix": "Netflix",
+          "youtube": "YouTube",
+          "prime_video": "Prime Video",
+          "disney_plus": "Disney+",
+          "apple_tv": "Apple TV",
+          "spotify": "Spotify",
+          "plex": "Plex"
+        }
+      }
+    },
+    "select": {
+      "picture_mode": {
+        "name": "Picture mode"
+      },
+      "sound_mode": {
+        "name": "Sound mode"
+      },
+      "speaker_output": {
+        "name": "Speaker output"
+      },
+      "picture_size": {
+        "name": "Picture size"
+      }
+    },
+    "number": {
+      "brightness": {
+        "name": "Brightness"
+      },
+      "contrast": {
+        "name": "Contrast"
+      },
+      "sharpness": {
+        "name": "Sharpness"
+      },
+      "color": {
+        "name": "Color"
+      },
+      "tint": {
+        "name": "Tint"
+      }
+    },
+    "event": {
+      "activity": {
+        "name": "Activity",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "turned_on": "Turned on",
+              "turned_off": "Turned off",
+              "input_changed": "Input changed",
+              "app_changed": "App changed",
+              "volume_changed": "Volume changed",
+              "mute_changed": "Mute changed",
+              "picture_mode_changed": "Picture mode changed",
+              "sound_mode_changed": "Sound mode changed",
+              "speaker_changed": "Speaker changed"
+            }
+          }
+        }
+      }
     }
   }
 }

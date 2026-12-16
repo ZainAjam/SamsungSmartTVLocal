@@ -32,6 +32,8 @@ async def async_setup_entry(
 class SamsungIPRemote(SamsungIPEntity, RemoteEntity):
     """Send remote keys."""
 
+    _attr_name = None  # named after the device
+
     @property
     def is_on(self) -> bool:
         """Return True if the screen is on."""

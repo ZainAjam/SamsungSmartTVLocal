@@ -30,6 +30,38 @@ APPS = {
     "vudu": "vudu",
 }
 
+# Apps the active app sensor looks for, with the Tizen ids used over the years
+APP_IDS = {
+    "netflix": ("3201907018807", "11101200001"),
+    "youtube": ("111299001912",),
+    "prime_video": ("3201910019365", "3201512006785"),
+    "disney_plus": ("3201901017640",),
+    "apple_tv": ("3201807016597",),
+    "spotify": ("3201606009684",),
+    "plex": ("3201512006963",),
+}
+NO_APP = "none"
+
+# TVState field -> (JSON-RPC method, parameter). IP Remote only.
+SETTINGS = {
+    "picture_mode": ("pictureModeControl", "pictureMode"),
+    "sound_mode": ("soundModeControl", "soundMode"),
+    "speaker_output": ("speakerSelectControl", "speakerSelect"),
+    "picture_size": ("pictureSizeControl", "pictureSize"),
+    "brightness": ("brightnessControl", "brightness"),
+    "contrast": ("contrastControl", "contrast"),
+    "sharpness": ("sharpnessControl", "sharpness"),
+    "color": ("colorControl", "color"),
+    "tint": ("tintControl", "tint"),
+}
+
+# Speaker names as reported -> as the TV accepts them
+SPEAKERS = {
+    "internal": "Internal",
+    "external": "External",
+    "optical": "AudioOut/Optical",
+}
+
 # Command accepted by remote.send_command -> protocol value
 KEYS = {
     "up": "cursorUp",
@@ -66,12 +98,8 @@ WS_SOURCES = {
     "HDMI 4": "KEY_HDMI4",
 }
 
-# Tizen app ids, which differ between years. Setup keeps the installed ones.
-WS_APPS = {
-    "netflix": ("3201907018807", "11101200001"),
-    "youtube": ("111299001912",),
-    "prime_video": ("3201910019365", "3201512006785"),
-}
+# Apps that can be launched over WebSocket. Setup keeps the installed ones.
+WS_APPS = {name: APP_IDS[name] for name in ("netflix", "youtube", "prime_video")}
 
 WS_KEYS = {
     "up": "KEY_UP",

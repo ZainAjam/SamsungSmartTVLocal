@@ -22,7 +22,9 @@ COMMAND_TIMEOUT = 8.0
 PAIRING_TIMEOUT = 75.0
 MAX_RESPONSE = 64 * 1024
 
+ERR_NOT_SUPPORTED = -32001
 ERR_NOT_APPLICABLE = -32002
+ERR_NO_METHOD = -32601
 ERR_UNAUTHORIZED = -32010
 ERR_PARSE = -32700
 
@@ -210,6 +212,10 @@ class SamsungIPClient:
     async def get_tv_states(self) -> dict[str, Any]:
         """Return input, volume, mute, picture and sound state."""
         return await self.request("getTVStates")
+
+    async def get_video_states(self) -> dict[str, Any]:
+        """Return picture adjustments such as brightness and contrast."""
+        return await self.request("getVideoStates")
 
     async def set_volume(self, volume: int) -> None:
         """Set the volume, 0-100."""
