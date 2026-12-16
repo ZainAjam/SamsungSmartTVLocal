@@ -1,0 +1,28 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Samsung TV",
+        "description": "Turn on IP Remote on the TV first (Settings > Connection > Network > Expert Settings > IP Remote).",
+        "data": { "host": "IP address" }
+      },
+      "pair_websocket": {
+        "title": "Pair with the TV",
+        "description": "IP Remote did not answer, so the WebSocket remote will be used. If your TV has an IP Remote setting, cancel, turn it on and add the TV again. Turn the TV on, press Submit, then choose Allow on the TV. To turn it on from Home Assistant, enable Power On with Mobile."
+      },
+      "pair": {
+        "title": "Pair with the TV",
+        "description": "Turn the TV on, show an HDMI input and close Smart Hub. Press Submit, then choose Allow on the TV within 60 seconds. This replaces any earlier IP Remote pairing."
+      }
+    },
+    "error": {
+      "not_accepted": "The request was not accepted on the TV. Try again.",
+      "cannot_connect_websocket": "Cannot reach the TV on port 8002. Check that it is on.",
+      "cannot_connect": "Cannot reach the TV on port 1516 or 1515. Check that IP Remote is on; some models do not have it."
+    },
+    "abort": {
+      "already_configured": "This TV is already configured.",
+      "reauth_successful": "Paired again."
+    }
+  }
+}

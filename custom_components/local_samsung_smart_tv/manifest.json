@@ -1,0 +1,14 @@
+{
+  "domain": "local_samsung_smart_tv",
+  "name": "Local Samsung Smart TV",
+  "codeowners": [
+    "@ZainAjam"
+  ],
+  "config_flow": true,
+  "documentation": "https://github.com/ZainAjam/local-samsung-smart-tv",
+  "integration_type": "device",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/ZainAjam/local-samsung-smart-tv/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}
