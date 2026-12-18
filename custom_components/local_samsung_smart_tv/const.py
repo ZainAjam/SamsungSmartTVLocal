@@ -122,6 +122,7 @@ WS_KEYS = {
     "channel_down": "KEY_CHDOWN",
     "play": "KEY_PLAY",
     "pause": "KEY_PAUSE",
+    "play_pause": "KEY_PLAY_BACK",
     "stop": "KEY_STOP",
     "fast_forward": "KEY_FF",
     "rewind": "KEY_REWIND",

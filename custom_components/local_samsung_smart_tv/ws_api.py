@@ -168,8 +168,10 @@ class SamsungWSClient:
                 event = message.get("event")
                 if event == "ms.channel.connect":
                     break
-                if event in ("ms.channel.unauthorized", "ms.channel.timeOut"):
+                if event == "ms.channel.unauthorized":
                     raise SamsungIPAuthError(f"The TV refused the connection: {event}")
+                if event == "ms.channel.timeOut":
+                    raise SamsungIPConnectionError(f"The TV connection timed out: {event}")
             if token := (message.get("data") or {}).get("token"):
                 self.token = str(token)
 
