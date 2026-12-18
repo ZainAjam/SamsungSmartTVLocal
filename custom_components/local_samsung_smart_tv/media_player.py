@@ -64,8 +64,15 @@ class SamsungIPMediaPlayer(SamsungIPEntity, MediaPlayerEntity):
 
     @property
     def state(self) -> MediaPlayerState:
-        """Return on or off."""
-        return MediaPlayerState.ON if self.coordinator.data.on else MediaPlayerState.OFF
+        """Return playing, paused, on or off."""
+        if not self.coordinator.data.on:
+            return MediaPlayerState.OFF
+        transport = self.coordinator.data.transport_state
+        if transport == "PLAYING":
+            return MediaPlayerState.PLAYING
+        if transport == "PAUSED_PLAYBACK":
+            return MediaPlayerState.PAUSED
+        return MediaPlayerState.ON
 
     @property
     def volume_level(self) -> float | None:

@@ -55,6 +55,12 @@
           "spotify": "Spotify",
           "plex": "Plex"
         }
+      },
+      "transport_state": {
+        "name": "Transport state"
+      },
+      "aspect_ratio": {
+        "name": "Aspect ratio"
       }
     },
     "select": {
@@ -102,7 +108,8 @@
               "mute_changed": "Mute changed",
               "picture_mode_changed": "Picture mode changed",
               "sound_mode_changed": "Sound mode changed",
-              "speaker_changed": "Speaker changed"
+              "speaker_changed": "Speaker changed",
+              "transport_state_changed": "Transport state changed"
             }
           }
         }

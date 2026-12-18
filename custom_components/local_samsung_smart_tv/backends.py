@@ -44,6 +44,8 @@ class TVState:
     muted: bool | None = None
     source: str | None = None
     app: str | None = None  # NO_APP when none of the known apps is on screen
+    transport_state: str | None = None
+    aspect_ratio: str | None = None
     picture_mode: str | None = None
     sound_mode: str | None = None
     speaker_output: str | None = None
@@ -86,7 +88,13 @@ class IPRemoteBackend:
 
     renderer = True  # volume and mute can be read and set
     sources = SOURCES
-    keys = KEYS
+    keys = {
+        **KEYS,
+        "volume_up": "volumeUp",
+        "volume_down": "volumeDn",
+        "channel_up": "channelUp",
+        "channel_down": "channelDn",
+    }
     apps = APPS
 
     def __init__(self, client: SamsungIPClient, app_launch: bool = True) -> None:
@@ -165,7 +173,16 @@ class IPRemoteBackend:
         await self.client.set_source(self.sources[source])
 
     async def send_key(self, name: str) -> None:
-        await self.client.send_key(self.keys[name])
+        if name == "volume_up":
+            await self.volume_step(True)
+        elif name == "volume_down":
+            await self.volume_step(False)
+        elif name == "channel_up":
+            await self.channel_step(True)
+        elif name == "channel_down":
+            await self.channel_step(False)
+        else:
+            await self.client.send_key(self.keys[name])
 
     async def launch_app(self, name: str) -> None:
         await self.client.launch_app(self.apps[name])
@@ -212,7 +229,15 @@ class WebSocketBackend:
         except SamsungIPConnectionError as err:
             _LOGGER.debug("Media renderer not answering, treating TV as off: %s", err)
             return TVState(on=False)
-        return TVState(on=True, volume=volume, muted=muted)
+        transport_state = await self.client.get_transport_state()
+        aspect_ratio = await self.client.get_aspect_ratio()
+        return TVState(
+            on=True,
+            volume=volume,
+            muted=muted,
+            transport_state=transport_state,
+            aspect_ratio=aspect_ratio,
+        )
 
     async def set_power(self, on: bool) -> None:
         loop = asyncio.get_running_loop()

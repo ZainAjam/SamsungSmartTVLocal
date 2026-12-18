@@ -262,6 +262,47 @@ class SamsungWSClient:
         """Mute or unmute."""
         await self._render("SetMute", f"<DesiredMute>{int(mute)}</DesiredMute>")
 
+    async def get_aspect_ratio(self) -> str | None:
+        """Return the renderer aspect ratio if reported."""
+        try:
+            reply = await self._render("X_GetAspectRatio", "")
+        except SamsungIPConnectionError:
+            return None
+        match = re.search(rb"<AspectRatio>([^<]+)</AspectRatio>", reply)
+        return match[1].decode("utf-8", "replace") if match else None
+
+    async def get_transport_state(self) -> str | None:
+        """Return AVTransport state (e.g. NO_MEDIA_PRESENT, PLAYING) if available."""
+        service = "urn:schemas-upnp-org:service:AVTransport:1"
+        body = (
+            '<?xml version="1.0"?>'
+            '<s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/" '
+            's:encodingStyle="http://schemas.xmlsoap.org/soap/encoding/"><s:Body>'
+            f'<u:GetTransportInfo xmlns:u="{service}"><InstanceID>0</InstanceID>'
+            "</u:GetTransportInfo></s:Body></s:Envelope>"
+        ).encode()
+        try:
+            status, reply = await _http(
+                self.host,
+                self.upnp_port,
+                "POST",
+                "/upnp/control/AVTransport1",
+                {
+                    "Content-Type": 'text/xml; charset="utf-8"',
+                    "SOAPACTION": f'"{service}#GetTransportInfo"',
+                },
+                body,
+                timeout=PROBE_TIMEOUT,
+            )
+        except SamsungIPConnectionError:
+            return None
+        if status != 200:
+            return None
+        match = re.search(
+            rb"<CurrentTransportState>([^<]+)</CurrentTransportState>", reply
+        )
+        return match[1].decode("utf-8", "replace") if match else None
+
     async def launch_app(self, app_id: str) -> None:
         """Start an app by its Tizen id."""
         status, _ = await _http(

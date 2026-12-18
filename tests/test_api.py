@@ -218,6 +218,12 @@ class FakeStandby:
     async def get_mute(self):
         return False
 
+    async def get_transport_state(self):
+        return None
+
+    async def get_aspect_ratio(self):
+        return None
+
     async def wake(self):
         self.sent.append("wol")
         if not self.network_up:
@@ -263,6 +269,56 @@ class PowerOnTest(unittest.IsolatedAsyncioTestCase):
             await backend.set_power(True)
         self.assertTrue(tv.on)
         self.assertEqual(tv.sent, ["KEY_POWER", "wol", "KEY_POWER"])
+
+    async def test_upnp_transport_and_aspect_ratio(self):
+        async def handle(reader, writer):
+            head = await reader.readuntil(b"\r\n\r\n")
+            if b"#GetTransportInfo" in head:
+                body = b"<CurrentTransportState>PLAYING</CurrentTransportState>"
+            elif b"#X_GetAspectRatio" in head:
+                body = b"<AspectRatio>Default</AspectRatio>"
+            else:
+                body = b""
+            writer.write(
+                b"HTTP/1.1 200 OK\r\nContent-Length: %d\r\n\r\n%s"
+                % (len(body), body)
+            )
+            await writer.drain()
+            writer.close()
+
+        server = await asyncio.start_server(handle, "127.0.0.1", 0)
+        self.addCleanup(server.close)
+        port = server.sockets[0].getsockname()[1]
+        client = ws_api.SamsungWSClient("127.0.0.1", upnp_port=port)
+        self.assertEqual(await client.get_transport_state(), "PLAYING")
+        self.assertEqual(await client.get_aspect_ratio(), "Default")
+
+    async def test_ip_backend_step_keys(self):
+        calls = []
+
+        class FakeIP:
+            async def volume_step(self, up):
+                calls.append(("vol", up))
+
+            async def channel_step(self, up):
+                calls.append(("ch", up))
+
+            async def send_key(self, key):
+                calls.append(("key", key))
+
+        backend = backends.IPRemoteBackend(FakeIP())
+        for name in ("volume_up", "volume_down", "channel_up", "channel_down", "home"):
+            await backend.send_key(name)
+        self.assertEqual(
+            calls,
+            [
+                ("vol", True),
+                ("vol", False),
+                ("ch", True),
+                ("ch", False),
+                ("key", "firstScreen"),
+            ],
+        )
 
 
 if __name__ == "__main__":

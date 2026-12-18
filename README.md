@@ -91,8 +91,9 @@ Apps: netflix, youtube, prime_video, browser, hulu, pandora, vudu. App launch is
 not offered on the QA75QN90D, which refuses it.
 
 `remote`: `remote.send_command` with up, down, left, right, enter, back, exit,
-home, menu, power, play, pause, stop, fast_forward, rewind, caption, dash, red,
-green, yellow, blue, ambient, 0-9.
+home, menu, power, volume_up, volume_down, channel_up, channel_down, play,
+pause, stop, fast_forward, rewind, caption, dash, red, green, yellow, blue,
+ambient, 0-9 (plus mute, source, hdmi, info on WebSocket TVs).
 
 ### Sensors
 
@@ -103,6 +104,8 @@ green, yellow, blue, ambient, 0-9.
 | Volume (%) | yes | if the media renderer answers |
 | Input | yes | no |
 | Active app | no | if the TV reports any of the apps below |
+| Transport state | no | if AVTransport answers |
+| Aspect ratio | no | if RenderingControl answers |
 
 Active app is one of `none`, `netflix`, `youtube`, `prime_video`, `disney_plus`,
 `apple_tv`, `spotify`, `plex`. The QA75QN90D refuses app queries, so it has no

@@ -14,6 +14,7 @@ from .entity import SamsungIPEntity
 CHANGES = {
     "source": "input_changed",
     "app": "app_changed",
+    "transport_state": "transport_state_changed",
     "volume": "volume_changed",
     "muted": "mute_changed",
     "picture_mode": "picture_mode_changed",

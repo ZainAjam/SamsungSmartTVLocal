@@ -30,6 +30,10 @@ SENSORS = (
         device_class=SensorDeviceClass.ENUM,
         options=[NO_APP, *APP_IDS],
     ),
+    SensorEntityDescription(
+        key="transport_state", translation_key="transport_state"
+    ),
+    SensorEntityDescription(key="aspect_ratio", translation_key="aspect_ratio"),
 )
 
 
