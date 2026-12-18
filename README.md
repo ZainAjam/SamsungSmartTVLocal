@@ -16,8 +16,10 @@ On the UA43NU7100, turning on uses the power key for about a minute after
 turning off and Wake-on-LAN after that. Turning on in that first minute is
 unreliable, so leave a couple of minutes between off and on in automations.
 Direct input selection does not work on it, so no input list is offered (use the
-`source`, arrow and `enter` commands). Netflix, YouTube and Prime Video launch and
-show in the active app sensor.
+`source`, arrow and `enter` commands). Where Netflix, YouTube or Prime Video
+are installed, they launch and show in the active app sensor; on sets with no
+streaming apps installed, those app entities are omitted while power, volume,
+mute and remote keys still work.
 
 Samsung does not publish this protocol, so a firmware update can change it.
 

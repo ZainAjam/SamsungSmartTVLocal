@@ -189,6 +189,7 @@ class WebSocketBackend:
         self.renderer = renderer
         self.apps = apps or {}
         self.watcher = AppWatcher(client)
+        self._turned_off_at: float | None = None
 
     async def get_state(self) -> TVState:
         """Read the TV."""
@@ -214,11 +215,22 @@ class WebSocketBackend:
         return TVState(on=True, volume=volume, muted=muted)
 
     async def set_power(self, on: bool) -> None:
+        loop = asyncio.get_running_loop()
+        if on and self._turned_off_at is not None:
+            # Wait briefly if the TV is still shutting down from a recent off.
+            while (
+                loop.time() - self._turned_off_at < 15.0
+                and (await self._read_screen()).on
+            ):
+                await asyncio.sleep(WAKE_INTERVAL)
+            self._turned_off_at = None
+
         # KEY_POWER toggles, so only send it when the state has to change.
         if (await self._read_screen()).on == on:
             return
         if not on:
             await self.client.send_key("KEY_POWER")
+            self._turned_off_at = loop.time()
             return
         # For about a minute after turning off, the network stays up and
         # Wake-on-LAN is ignored, but the power key works. After that only
@@ -226,7 +238,6 @@ class WebSocketBackend:
         # could switch off a screen that Wake-on-LAN is just turning on.
         network_up = await self._network_up()
         key_sent = False
-        loop = asyncio.get_running_loop()
         deadline = loop.time() + WAKE_TIMEOUT
         while loop.time() < deadline:
             await self.client.wake()

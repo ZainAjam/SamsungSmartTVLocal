@@ -76,9 +76,11 @@ PROFILES = (
             "No IP Remote (only Power On with Mobile), so uses the WebSocket method. "
             "For about a minute after turning off, the network stays up and "
             "Wake-on-LAN is ignored and the power key is needed. "
-            "Netflix, YouTube and Prime Video launch and are reported as the "
-            "active app. KEY_HDMI1 and KEY_HDMI2 do "
-            "nothing, and KEY_HDMI only shows something on screen."
+            "Volume/mute work via UPnP (9197) and KEY_VOLUP/KEY_VOLDOWN (8002). "
+            "When streaming apps are installed, Netflix, YouTube and Prime Video "
+            "launch and are reported as the active app; sets without those apps "
+            "only report e-Manual (used for standby detection). KEY_HDMI1 and "
+            "KEY_HDMI2 do nothing, and KEY_HDMI only shows something on screen."
         ),
         direct_input=False,
     ),

@@ -242,6 +242,28 @@ class PowerOnTest(unittest.IsolatedAsyncioTestCase):
     async def test_asleep_uses_wake_on_lan_only(self):
         self.assertEqual(await self.turn_on(False), ["wol"])
 
+    async def test_quick_off_then_on_waits_for_shutdown(self):
+        tv = FakeStandby(True)
+        tv.on = True
+        screen_reads = 0
+
+        async def slow_shutdown_screen():
+            nonlocal screen_reads
+            screen_reads += 1
+            # Still reports True on the first read after KEY_POWER off, then False.
+            if screen_reads == 2:
+                return True
+            return tv.on
+
+        tv.screen_on = slow_shutdown_screen
+        backend = backends.WebSocketBackend(tv)
+        with unittest.mock.patch.object(backends, "WAKE_INTERVAL", 0):
+            await backend.set_power(False)
+            self.assertFalse(tv.on)
+            await backend.set_power(True)
+        self.assertTrue(tv.on)
+        self.assertEqual(tv.sent, ["KEY_POWER", "wol", "KEY_POWER"])
+
 
 if __name__ == "__main__":
     unittest.main()
